@@ -1,0 +1,135 @@
+.spline-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+/* Ajustes para dispositivos móviles */
+@media (max-width: 768px) {
+  .spline-container {
+    opacity: 0.7; /* Reduce la opacidad en móviles para no distraer del contenido */
+  }
+}
+
+/* Estilos para la versión ligera del cohete */
+.rocket-animation {
+  position: relative;
+  width: 100px;
+  height: 200px;
+  margin: 0 auto;
+  animation: rocket-float 8s ease-in-out infinite;
+}
+
+.rocket-body {
+  position: relative;
+  width: 60px;
+  height: 120px;
+  background: linear-gradient(90deg, #3b82f6, #1e40af);
+  border-radius: 50% 50% 30% 30%;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+}
+
+.rocket-top {
+  position: absolute;
+  top: -30px;
+  left: 15px;
+  width: 30px;
+  height: 40px;
+  background: linear-gradient(90deg, #6366f1, #4f46e5);
+  border-radius: 50% 50% 0 0;
+}
+
+.rocket-window {
+  position: absolute;
+  top: 30px;
+  left: 20px;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.rocket-fin {
+  position: absolute;
+  bottom: 10px;
+  width: 20px;
+  height: 30px;
+  background: linear-gradient(90deg, #6366f1, #4f46e5);
+  border-radius: 5px;
+}
+
+.rocket-fin-left {
+  left: -15px;
+  transform: rotate(-20deg);
+}
+
+.rocket-fin-right {
+  right: -15px;
+  transform: rotate(20deg);
+}
+
+.rocket-exhaust {
+  position: absolute;
+  bottom: -40px;
+  left: 15px;
+  width: 30px;
+  height: 40px;
+  overflow: hidden;
+}
+
+.rocket-flame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 60px;
+  background: linear-gradient(to bottom, #f97316, #ef4444);
+  border-radius: 0 0 15px 15px;
+  animation: flame 0.2s linear infinite;
+}
+
+.rocket-flame-particles {
+  position: absolute;
+  top: 30px;
+  left: 5px;
+  width: 20px;
+  height: 30px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+  border-radius: 50%;
+  animation: particles 0.5s linear infinite;
+}
+
+@keyframes rocket-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes flame {
+  0%,
+  100% {
+    height: 50px;
+  }
+  50% {
+    height: 55px;
+  }
+}
+
+@keyframes particles {
+  0% {
+    opacity: 0.8;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.5);
+  }
+}

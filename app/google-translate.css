@@ -1,0 +1,91 @@
+/* Estilos para Google Translate */
+
+/* Ocultar la barra superior de Google Translate */
+.goog-te-banner-frame {
+  display: none !important;
+}
+
+/* Evitar el desplazamiento que Google Translate añade */
+body {
+  top: 0 !important;
+}
+
+/* Ocultar el mensaje de traducción */
+.skiptranslate {
+  display: none !important;
+}
+
+/* Asegurar que el texto traducido sea legible */
+.translated-ltr,
+.translated-rtl {
+  color: white !important;
+}
+
+/* Forzar color de texto blanco para todos los elementos después de la traducción */
+.translated-ltr p,
+.translated-ltr h1,
+.translated-ltr h2,
+.translated-ltr h3,
+.translated-ltr h4,
+.translated-ltr h5,
+.translated-ltr h6,
+.translated-ltr span,
+.translated-ltr a,
+.translated-ltr button,
+.translated-ltr label,
+.translated-rtl p,
+.translated-rtl h1,
+.translated-rtl h2,
+.translated-rtl h3,
+.translated-rtl h4,
+.translated-rtl h5,
+.translated-rtl h6,
+.translated-rtl span,
+.translated-rtl a,
+.translated-rtl button,
+.translated-rtl label {
+  color: white !important;
+}
+
+/* Estilos específicos para elementos después de la traducción */
+body.translated-ltr *,
+body.translated-rtl * {
+  color: white !important;
+}
+
+/* Mantener colores específicos para elementos con clases de color */
+.translated-ltr .text-primary,
+.translated-rtl .text-primary {
+  color: hsl(var(--primary)) !important;
+}
+
+.translated-ltr .text-muted-foreground,
+.translated-rtl .text-muted-foreground {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+/* Estilos para el iframe de Google Translate */
+iframe.goog-te-menu-frame {
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Estilos para el menú de Google Translate */
+.goog-te-menu2 {
+  background-color: #1a1a1a !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Estilos para los elementos del menú */
+.goog-te-menu2-item div {
+  color: white !important;
+  background-color: transparent !important;
+}
+
+.goog-te-menu2-item:hover div {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Estilo para el elemento seleccionado */
+.goog-te-menu2-item-selected div {
+  background-color: rgba(59, 130, 246, 0.5) !important;
+}

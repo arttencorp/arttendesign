@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Disallow admin areas
+Disallow: /dashboard/admin/
+Disallow: /admin/
+
+# Sitemap
+Sitemap: https://arttendesign.com/sitemap.xml

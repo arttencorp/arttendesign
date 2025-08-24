@@ -1,0 +1,643 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "./announcement-bar.css";
+@import "./google-translate.css";
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5% 64.9%;
+    --radius: 1rem;
+    --font-sans: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+      sans-serif;
+  }
+
+  .dark {
+    --background: 220 70% 8%;
+    --foreground: 0 0% 98%;
+    --card: 220 70% 8%;
+    --card-foreground: 0 0% 98%;
+    --popover: 220 70% 8%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 215 100% 50%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 215 70% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 215 70% 15%;
+    --muted-foreground: 217 76% 80%;
+    --accent: 215 70% 15%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 70% 15%;
+    --input: 215 70% 15%;
+    --ring: 215 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply bg-background text-foreground dark:text-white;
+    font-family: var(--font-sans);
+    background-image: radial-gradient(circle at top right, rgba(30, 64, 175, 0.15), transparent 40%),
+      radial-gradient(circle at bottom left, rgba(30, 64, 175, 0.1), transparent 30%),
+      radial-gradient(circle at center, rgba(59, 130, 246, 0.05), transparent 50%),
+      linear-gradient(to bottom right, rgba(30, 58, 138, 0.1), rgba(30, 64, 175, 0.05));
+    background-attachment: fixed;
+    color: white; /* Asegurar que el texto sea blanco por defecto */
+  }
+
+  /* Estilos específicos para páginas traducidas */
+  body.translated-page,
+  body.translated-page p,
+  body.translated-page h1,
+  body.translated-page h2,
+  body.translated-page h3,
+  body.translated-page h4,
+  body.translated-page h5,
+  body.translated-page h6,
+  body.translated-page span,
+  body.translated-page a,
+  body.translated-page button,
+  body.translated-page label {
+    color: white !important;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes pulse-light {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Añadir después de las animaciones existentes */
+
+/* Mejorar la animación de brillo para el texto "Tu eliges el precio" */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.shimmer-text {
+  background: linear-gradient(to right, #3b82f6 20%, #60a5fa 30%, #93c5fd 40%, #60a5fa 50%, #3b82f6 60%, #3b82f6 100%);
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shimmer 3s linear infinite;
+  display: inline-block;
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+}
+
+/* Animación de flotación para el texto con movimiento más amplio */
+@keyframes float-text {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float-text {
+  animation: float-text 3s ease-in-out infinite;
+  display: inline-block;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-light {
+  animation: pulse-light 4s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out forwards;
+}
+
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+
+.stagger-4 {
+  animation-delay: 0.4s;
+}
+
+.stagger-5 {
+  animation-delay: 0.5s;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Animaciones para las partículas del botón cohete */
+@keyframes particle-up-1 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-20px, -100px) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes particle-up-2 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(20px, -80px) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes particle-up-3 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-30px, -60px) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes particle-up-4 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(30px, -70px) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes particle-up-5 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-10px, -90px) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes particle-up-6 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(10px, -100px) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes button-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.8);
+  }
+}
+
+.rocket-button {
+  position: relative;
+  overflow: visible;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rocket-button:hover {
+  transform: translateY(-5px);
+  animation: button-glow 1.5s infinite;
+}
+
+.rocket-button::before,
+.rocket-button::after,
+.rocket-button .particle-1,
+.rocket-button .particle-2,
+.rocket-button .particle-3,
+.rocket-button .particle-4,
+.rocket-button .particle-5,
+.rocket-button .particle-6 {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rocket-button::before {
+  background: #60a5fa;
+  transform: translateX(-50%);
+}
+
+.rocket-button::after {
+  background: #3b82f6;
+  transform: translateX(-50%);
+}
+
+.rocket-button .particle-1 {
+  background: #60a5fa;
+  left: 20%;
+}
+
+.rocket-button .particle-2 {
+  background: #93c5fd;
+  left: 30%;
+}
+
+.rocket-button .particle-3 {
+  background: #3b82f6;
+  left: 40%;
+}
+
+.rocket-button .particle-4 {
+  background: #2563eb;
+  left: 60%;
+}
+
+.rocket-button .particle-5 {
+  background: #60a5fa;
+  left: 70%;
+}
+
+.rocket-button .particle-6 {
+  background: #93c5fd;
+  left: 80%;
+}
+
+.rocket-button:hover::before {
+  animation: particle-up-1 1.2s ease-out infinite;
+}
+
+.rocket-button:hover::after {
+  animation: particle-up-2 1.5s ease-out infinite;
+}
+
+.rocket-button:hover .particle-1 {
+  animation: particle-up-3 1.3s ease-out infinite;
+}
+
+.rocket-button:hover .particle-2 {
+  animation: particle-up-4 1.6s ease-out infinite;
+}
+
+.rocket-button:hover .particle-3 {
+  animation: particle-up-5 1.4s ease-out infinite;
+}
+
+.rocket-button:hover .particle-4 {
+  animation: particle-up-6 1.7s ease-out infinite;
+}
+
+.rocket-button:hover .particle-5 {
+  animation: particle-up-1 1.5s ease-out infinite;
+}
+
+.rocket-button:hover .particle-6 {
+  animation: particle-up-2 1.8s ease-out infinite;
+}
+
+/* Estela del cohete */
+@keyframes trail {
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+  30% {
+    height: 20px;
+    opacity: 0.5;
+  }
+  100% {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.rocket-button .trail {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 0;
+  background: linear-gradient(to top, rgba(59, 130, 246, 0.8), rgba(147, 197, 253, 0));
+  border-radius: 50% 50% 0 0;
+  opacity: 0;
+  z-index: -1;
+}
+
+.rocket-button:hover .trail {
+  animation: trail 0.8s ease-out infinite;
+}
+
+/* Añade estas animaciones al final del archivo CSS */
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.7;
+  }
+}
+
+@keyframes shimmer-slow {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes pulse-slow {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
+}
+
+.animate-shimmer-slow {
+  animation: shimmer-slow 8s linear infinite;
+  background-size: 1000px 100%;
+}
+
+/* Asegurar que el scroll funcione correctamente */
+html,
+body {
+  scroll-behavior: smooth;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+/* Asegurar que los elementos 3D no interfieran con el scroll */
+.pointer-events-none {
+  pointer-events: none !important;
+}
+
+.pointer-events-auto {
+  pointer-events: auto !important;
+}
+
+/* Al final del archivo, añadir estos estilos */
+
+/* Estilos para Google Translate */
+#google_translate_element {
+  display: inline-block;
+}
+
+#google_translate_element .goog-te-gadget-simple {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: white !important;
+}
+
+#google_translate_element .goog-te-gadget-icon {
+  display: none !important;
+}
+
+#google_translate_element .goog-te-menu-value {
+  color: white !important;
+  margin-right: 0 !important;
+}
+
+#google_translate_element .goog-te-menu-value span {
+  color: white !important;
+  text-decoration: none !important;
+}
+
+#google_translate_element .goog-te-menu-value span:hover {
+  text-decoration: underline !important;
+}
+
+/* Ocultar elementos innecesarios */
+#google_translate_element .goog-te-gadget-simple .goog-te-menu-value span:nth-child(3),
+#google_translate_element .goog-te-gadget-simple .goog-te-menu-value span:nth-child(4),
+#google_translate_element .goog-te-gadget-simple .goog-te-menu-value span:nth-child(5) {
+  display: none !important;
+}
+
+/* Ocultar la barra superior de Google Translate */
+.goog-te-banner-frame {
+  display: none !important;
+}
+
+/* Evitar el desplazamiento que Google Translate añade */
+body {
+  top: 0 !important;
+}
+
+/* Ocultar el mensaje de traducción */
+.skiptranslate {
+  display: none !important;
+}
+
+/* Asegurar que el contenido traducido sea legible */
+.translated-content {
+  color: white !important;
+}
+
+/* Estilos para el menú de Google Translate */
+.goog-te-menu-frame {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+  border-radius: 8px !important;
+}
+
+/* Estilos para los elementos del menú de Google Translate */
+.goog-te-menu2 {
+  background-color: #1a1a1a !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  padding: 8px !important;
+  border-radius: 8px !important;
+}
+
+.goog-te-menu2-item div,
+.goog-te-menu2-item:link div {
+  color: white !important;
+  background-color: transparent !important;
+  padding: 6px 8px !important;
+  border-radius: 4px !important;
+}
+
+.goog-te-menu2-item:hover div {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.goog-te-menu2-item-selected div {
+  background-color: rgba(59, 130, 246, 0.5) !important;
+}
+
+/* Asegurar que el texto traducido sea visible */
+.translated-ltr p,
+.translated-ltr h1,
+.translated-ltr h2,
+.translated-ltr h3,
+.translated-ltr h4,
+.translated-ltr h5,
+.translated-ltr h6,
+.translated-ltr span,
+.translated-ltr a,
+.translated-ltr button,
+.translated-ltr label,
+.translated-rtl p,
+.translated-rtl h1,
+.translated-rtl h2,
+.translated-rtl h3,
+.translated-rtl h4,
+.translated-rtl h5,
+.translated-rtl h6,
+.translated-rtl span,
+.translated-rtl a,
+.translated-rtl button,
+.translated-rtl label {
+  color: white !important;
+}
+
+/* Ocultar el widget de selección de idioma original */
+.goog-te-combo {
+  position: absolute !important;
+  top: -9999px !important;
+  left: -9999px !important;
+}
+
+/* Asegurar que el texto traducido mantenga el estilo */
+.translated-ltr .text-primary,
+.translated-rtl .text-primary {
+  color: hsl(var(--primary)) !important;
+}
+
+.translated-ltr .text-muted-foreground,
+.translated-rtl .text-muted-foreground {
+  color: hsl(var(--muted-foreground)) !important;
+}

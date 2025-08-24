@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1235 650">
+  <rect width="1235" height="650" fill="#bf0a30"/>
+  <rect width="1235" height="50" fill="#fff"/>
+  <rect y="100" width="1235" height="50" fill="#fff"/>
+  <rect y="200" width="1235" height="50" fill="#fff"/>
+  <rect y="300" width="1235" height="50" fill="#fff"/>
+  <rect y="400" width="1235" height="50" fill="#fff"/>
+  <rect y="500" width="1235" height="50" fill="#fff"/>
+  <rect y="600" width="1235" height="50" fill="#fff"/>
+  <rect width="494" height="350" fill="#002868"/>
+  <g fill="#fff">
+    <g id="s18">
+      <g id="s9">
+        <g id="s5">
+          <g id="s4">
+            <path id="s" d="M247,90 l31,96h-98l79,-58h-49l31,-96z"/>
+            <use href="#s" y="70"/>
+            <use href="#s" y="140"/>
+            <use href="#s" y="210"/>
+          </g>
+          <use href="#s" y="280"/>
+        </g>
+        <use href="#s4" x="247" y="0"/>
+      </g>
+      <use href="#s9" x="494" y="0"/>
+    </g>
+    <use href="#s18" y="350"/>
+  </g>
+</svg>
